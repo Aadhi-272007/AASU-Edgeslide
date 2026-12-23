@@ -22,7 +22,7 @@ func mediaKey(_ key: Int) {
     for state in [0xA, 0xB] {   // key down, key up
         // Option+Shift gives the small quarter steps
         let flags = NSEvent.ModifierFlags(rawValue: UInt(state << 8))
-            .union(key <= 3 ? [.option, .shift] : [])
+            .union([])
         NSEvent.otherEvent(with: .systemDefined, location: .zero, modifierFlags: flags,
                            timestamp: 0, windowNumber: 0, context: nil, subtype: 8,
                            data1: (key << 16) | (state << 8), data2: -1)?
